@@ -150,10 +150,10 @@
     <!-- Generator View -->
     <div id="genView" class="hidden">
       <label for="baseUrl">آدرس اصلی کارت دعوت (گیت‌هاب پیجز):</label>
-      <input type="url" id="baseUrl" class="ltr" placeholder="https://username.github.io/invitation/" />
+      <input type="url" id="baseUrl" class="ltr" value="https://ali198138.github.io/Davat/" />
 
-      <label for="guestName">نام مهمان یا خانواده:</label>
-      <input type="text" id="guestName" placeholder="مثلاً: خانواده محترم رضایی" />
+      <label for="guestName">نام مهمان یا خانواده (محدودیت تعداد کاراکتر ندارد):</label>
+      <input type="text" id="guestName" placeholder="مثلاً: جناب آقای دکتر محمدرضایی و خانواده محترم" />
 
       <button class="btn" onclick="buildLink()">ساخت لینک اختصاصی</button>
 
@@ -178,9 +178,6 @@
     // برای تغییر رمز عبور پنل، عبارت داخل گیومه را ویرایش کنید:
     const ADMIN_PASSWORD = "1405";
 
-    const savedUrl = localStorage.getItem('inviteBaseUrl');
-    if (savedUrl) document.getElementById('baseUrl').value = savedUrl;
-
     document.getElementById('passInput').addEventListener('keydown', function(e) {
       if (e.key === 'Enter') checkLogin();
     });
@@ -204,7 +201,6 @@
         alert('لطفاً هم آدرس اصلی سایت و هم نام مهمان را وارد کنید.');
         return;
       }
-      localStorage.setItem('inviteBaseUrl', base);
       base = base.split('?')[0];
       const finalLink = base + '?guest=' + encodeURIComponent(name);
 
