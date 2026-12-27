@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>عهد مهر، در ماه یار | دعوت‌نامه نامزدی علیرضا و منا</title>
+  <title>عهد مهر، در ماه یار</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -634,7 +634,6 @@
       particlesEl.appendChild(p);
     }
 
-    // Read guest name from URL parameter (preserves line breaks via white-space: pre-line)
     const params = new URLSearchParams(window.location.search);
     const guestParam = params.get('guest');
     if (guestParam && guestParam.trim() !== '') {
@@ -772,8 +771,8 @@
         'BEGIN:VEVENT',
         'DTSTART:20270114T143000Z',
         'DTEND:20270114T180000Z',
-        'SUMMARY:مراسم نامزدی علیرضا و منا',
-        'DESCRIPTION:عهد مهر، در ماه یار - خانواده کرمی و نعمت‌الهی - از ساعت ۱۸',
+        'SUMMARY:عهد مهر، در ماه یار',
+        'DESCRIPTION:دعوت‌نامه مراسم نامزدی — از ساعت ۱۸',
         'LOCATION:تهران، خیابان میرداماد، تالار نگاه',
         'END:VEVENT',
         'END:VCALENDAR'
@@ -783,7 +782,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'alireza-mona-invitation.ics';
+      a.download = 'invitation.ics';
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
