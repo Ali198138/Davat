@@ -67,7 +67,9 @@
       background: #fff;
       outline: none;
       transition: border-color 0.2s;
+      line-height: 1.7;
     }
+    textarea { resize: vertical; }
     input:focus, textarea:focus { border-color: #16443a; }
     input.ltr { direction: ltr; text-align: left; }
     .btn {
@@ -132,6 +134,11 @@
       line-height: 1.7;
       text-align: center;
     }
+    .field-tip {
+      font-size: 0.75rem;
+      color: #6b7280;
+      margin-top: 4px;
+    }
   </style>
 </head>
 <body>
@@ -139,7 +146,6 @@
     <h1>پنل ساخت لینک دعوت</h1>
     <div class="subtitle">عهد مهر، در ماه یار — مخصوص میزبان و افراد مجاز</div>
 
-    <!-- Login View -->
     <div id="loginView">
       <label for="passInput">رمز عبور پنل:</label>
       <input type="password" id="passInput" placeholder="رمز عبور را وارد کنید" />
@@ -147,13 +153,13 @@
       <div class="error" id="loginErr">رمز عبور اشتباه است!</div>
     </div>
 
-    <!-- Generator View -->
     <div id="genView" class="hidden">
       <label for="baseUrl">آدرس اصلی کارت دعوت (گیت‌هاب پیجز):</label>
       <input type="url" id="baseUrl" class="ltr" value="https://ali198138.github.io/Davat/" />
 
-      <label for="guestName">نام مهمان یا خانواده (محدودیت تعداد کاراکتر ندارد):</label>
-      <input type="text" id="guestName" placeholder="مثلاً: جناب آقای دکتر محمدرضایی و خانواده محترم" />
+      <label for="guestName">عنوان مدعو (امکان نوشتن در چند خط با زدن Enter):</label>
+      <textarea id="guestName" rows="3" placeholder="مثال:&#10;جناب آقای دکتر محمدرضایی&#10;و سرکار خانم دکتر حسینی&#10;به همراه خانواده محترم"></textarea>
+      <div class="field-tip">دقیقاً به همان شکلی که با Enter خط‌شکنی کنید، روی پشت پاکت نمایش داده می‌شود.</div>
 
       <button class="btn" onclick="buildLink()">ساخت لینک اختصاصی</button>
 
@@ -175,7 +181,6 @@
   </div>
 
   <script>
-    // برای تغییر رمز عبور پنل، عبارت داخل گیومه را ویرایش کنید:
     const ADMIN_PASSWORD = "1405";
 
     document.getElementById('passInput').addEventListener('keydown', function(e) {
@@ -198,15 +203,17 @@
       let base = document.getElementById('baseUrl').value.trim();
       const name = document.getElementById('guestName').value.trim();
       if (!base || !name) {
-        alert('لطفاً هم آدرس اصلی سایت و هم نام مهمان را وارد کنید.');
+        alert('لطفاً هم آدرس اصلی سایت و هم عنوان مدعو را وارد کنید.');
         return;
       }
       base = base.split('?')[0];
       const finalLink = base + '?guest=' + encodeURIComponent(name);
 
+      const singleLineName = name.replace(/\s*\n+\s*/g, ' ');
+
       document.getElementById('urlPreview').textContent = finalLink;
       document.getElementById('msgPreview').value =
-        name + ' عزیز،\n' +
+        singleLineName + ' عزیز،\n' +
         'با احترام و مهر، دعوت‌نامه مراسم نامزدی فرزندانمان (علیرضا و منا) تقدیم حضورتان می‌گردد:\n' +
         finalLink + '\n\n' +
         'ارادتمند؛ خانواده کرمی و نعمت‌الهی';

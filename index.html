@@ -104,7 +104,6 @@
       transition: transform 0.9s cubic-bezier(0.4, 0.2, 0.2, 1);
     }
 
-    /* Start showing the back of the envelope (where the name is written) */
     .envelope-3d.flipped {
       transform: rotateY(180deg);
     }
@@ -117,7 +116,7 @@
       border-radius: 10px;
     }
 
-    /* BACK FACE (Shown first - big space for guest name) */
+    /* BACK FACE */
     .envelope-back {
       background: linear-gradient(145deg, #154238, #0c2620);
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(212, 175, 55, 0.4);
@@ -151,13 +150,14 @@
 
     .back-guest-name {
       font-family: 'Amiri', serif;
-      font-size: 1.55rem;
+      font-size: 1.5rem;
       font-weight: 700;
       color: #fff;
-      line-height: 1.65;
+      line-height: 1.7;
       text-shadow: 0 2px 10px rgba(0,0,0,0.65);
       word-wrap: break-word;
       overflow-wrap: break-word;
+      white-space: pre-line;
       max-width: 100%;
       position: relative;
       z-index: 2;
@@ -173,7 +173,7 @@
       z-index: 2;
     }
 
-    /* FRONT FACE (Flap & Wax Seal) */
+    /* FRONT FACE */
     .envelope-front-face {
       transform: rotateY(180deg);
       background: linear-gradient(145deg, #133b32, #0c2620);
@@ -502,14 +502,12 @@
   <div class="stage">
     <div class="envelope-container" id="envelope" onclick="handleEnvelopeClick()">
       <div class="envelope-3d" id="envelope3d">
-        <!-- Back Face (Shown First: Ample room for long guest names, wraps to 2+ lines) -->
         <div class="envelope-face envelope-back">
           <div class="back-label">دعوت‌نامه اختصاصی</div>
           <div class="back-guest-name" id="envelopeGuestName">میهمان گرامی</div>
           <div class="back-divider"></div>
         </div>
 
-        <!-- Front Face (Wax Seal & Flap) -->
         <div class="envelope-face envelope-front-face">
           <div class="envelope-flap">
             <svg viewBox="0 0 390 155" preserveAspectRatio="none">
@@ -623,7 +621,6 @@
   </div>
 
   <script>
-    // Floating golden dust particles
     const particlesEl = document.getElementById('particles');
     for (let i = 0; i < 28; i++) {
       const p = document.createElement('div');
@@ -637,14 +634,13 @@
       particlesEl.appendChild(p);
     }
 
-    // Read guest name from URL parameter
+    // Read guest name from URL parameter (preserves line breaks via white-space: pre-line)
     const params = new URLSearchParams(window.location.search);
     const guestParam = params.get('guest');
     if (guestParam && guestParam.trim() !== '') {
       document.getElementById('envelopeGuestName').textContent = guestParam.trim();
     }
 
-    // Synthesize realistic paper/envelope opening sound using Web Audio API (no external file needed)
     let audioCtx = null;
     function getAudioCtx() {
       if (!audioCtx) {
@@ -691,7 +687,6 @@
       const ctx = getAudioCtx();
       if (!ctx) return;
 
-      // 1. Paper rustle / tear sound
       const duration = 0.65;
       const bufferSize = ctx.sampleRate * duration;
       const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
@@ -720,8 +715,7 @@
       gain.connect(ctx.destination);
       noise.start();
 
-      // 2. Soft golden chime as the card reveals
-      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+      const notes = [523.25, 659.25, 783.99, 1046.50];
       notes.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const oscGain = ctx.createGain();
@@ -739,7 +733,6 @@
       });
     }
 
-    // Two-step interaction: Step 1 = flip from back to front, Step 2 = open wax seal
     let step = 0;
     function handleEnvelopeClick() {
       const env = document.getElementById('envelope');
@@ -772,7 +765,6 @@
     }
 
     function downloadCalendar() {
-      // Thursday, 24 Dey 1405 = Jan 14, 2027, 18:00 IRST (14:30 UTC)
       const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
