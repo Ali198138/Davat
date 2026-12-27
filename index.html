@@ -41,7 +41,6 @@
       padding: 20px 12px;
     }
 
-    /* Ambient floating dust particles */
     #particles {
       position: fixed;
       top: 0;
@@ -68,7 +67,6 @@
       100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
     }
 
-    /* Container */
     .stage {
       position: relative;
       z-index: 1;
@@ -80,7 +78,6 @@
       justify-content: center;
     }
 
-    /* Envelope Wrapper */
     .envelope-container {
       width: 100%;
       max-width: 390px;
@@ -108,7 +105,6 @@
       overflow: visible;
     }
 
-    /* Envelope inner shadow / pocket */
     .envelope-front {
       position: absolute;
       inset: 0;
@@ -143,7 +139,6 @@
       pointer-events: none;
     }
 
-    /* Top Flap */
     .envelope-flap {
       position: absolute;
       top: 0;
@@ -167,7 +162,6 @@
       z-index: 1;
     }
 
-    /* Guest Name Badge on Envelope */
     .guest-badge {
       position: absolute;
       top: 28px;
@@ -200,7 +194,6 @@
       text-shadow: 0 2px 8px rgba(0,0,0,0.7);
     }
 
-    /* Wax Seal */
     .wax-seal {
       position: absolute;
       top: 132px;
@@ -266,14 +259,13 @@
       to { opacity: 1; }
     }
 
-    /* Invitation Card */
     .card {
       display: none;
       width: 100%;
       background: linear-gradient(180deg, #fffdf7 0%, #f7f1e1 100%);
       color: var(--text-main);
       border-radius: 16px;
-      padding: 36px 24px 28px;
+      padding: 36px 24px 32px;
       position: relative;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(212, 175, 55, 0.4);
       border: 2px solid var(--gold-main);
@@ -301,7 +293,6 @@
       pointer-events: none;
     }
 
-    /* Corner Flourishes */
     .corner {
       position: absolute;
       width: 48px;
@@ -414,7 +405,6 @@
       color: #16443a;
     }
 
-    /* Actions */
     .actions {
       display: flex;
       flex-wrap: wrap;
@@ -459,73 +449,6 @@
     .btn-outline:hover {
       background: rgba(212, 175, 55, 0.14);
     }
-
-    /* Generator Box */
-    .gen-toggle {
-      margin-top: 18px;
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      text-decoration: underline;
-      cursor: pointer;
-      background: none;
-      border: none;
-      font-family: 'Vazirmatn', sans-serif;
-      position: relative;
-      z-index: 2;
-    }
-
-    .gen-box {
-      display: none;
-      margin-top: 14px;
-      padding: 14px;
-      background: rgba(255, 255, 255, 0.75);
-      border: 1px dashed var(--gold-dark);
-      border-radius: 10px;
-      text-align: right;
-      position: relative;
-      z-index: 2;
-    }
-
-    .gen-box.show { display: block; }
-
-    .gen-box label {
-      display: block;
-      font-size: 0.8rem;
-      color: #16443a;
-      margin-bottom: 6px;
-      font-weight: 600;
-    }
-
-    .gen-box input {
-      width: 100%;
-      padding: 8px 10px;
-      border: 1px solid #cbb376;
-      border-radius: 8px;
-      font-family: 'Vazirmatn', sans-serif;
-      font-size: 0.85rem;
-      margin-bottom: 8px;
-      outline: none;
-    }
-
-    .gen-result {
-      font-size: 0.76rem;
-      direction: ltr;
-      text-align: left;
-      word-break: break-all;
-      background: #f0ead8;
-      padding: 8px;
-      border-radius: 6px;
-      margin-top: 8px;
-      color: #232b26;
-      display: none;
-    }
-
-    .copy-msg {
-      font-size: 0.76rem;
-      color: #166534;
-      margin-top: 6px;
-      display: none;
-    }
   </style>
 </head>
 <body>
@@ -533,7 +456,6 @@
   <div id="particles"></div>
 
   <div class="stage">
-    <!-- Sealed Envelope -->
     <div class="envelope-container" id="envelope" onclick="openEnvelope()">
       <div class="envelope">
         <div class="guest-badge">
@@ -562,11 +484,9 @@
     </div>
     <div class="tap-hint" id="tapHint">برای گشودن پاکت، روی مهر موم کلیک کنید ✨</div>
 
-    <!-- Invitation Card -->
     <div class="card" id="card">
       <div class="card-inner-border"></div>
 
-      <!-- SVG Tazhib Corners -->
       <svg class="corner corner-tr" viewBox="0 0 60 60" fill="none">
         <path d="M56 4C32 4 4 32 4 56" stroke="#c59d2f" stroke-width="1.5"/>
         <path d="M56 12C38 12 12 38 12 56" stroke="#c59d2f" stroke-width="1" opacity="0.6"/>
@@ -652,20 +572,10 @@
         <button class="btn btn-primary" onclick="downloadCalendar()">📅 افزودن به تقویم</button>
         <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&query=تهران+خیابان+میرداماد+تالار+نگاه" target="_blank" rel="noopener">📍 مسیریابی روی نقشه</a>
       </div>
-
-      <button class="gen-toggle" onclick="toggleGen()">ساخت لینک اختصاصی مهمان</button>
-      <div class="gen-box" id="genBox">
-        <label for="guestInput">نام مهمان یا خانواده را وارد کنید:</label>
-        <input type="text" id="guestInput" placeholder="مثلاً: خانواده محترم رضایی" />
-        <button class="btn btn-primary" style="width:100%;" onclick="generateLink()">ساخت و کپی لینک اختصاصی</button>
-        <div class="gen-result" id="genResult"></div>
-        <div class="copy-msg" id="copyMsg">لینک با موفقیت کپی شد! ✅</div>
-      </div>
     </div>
   </div>
 
   <script>
-    // Floating golden dust particles
     const particlesEl = document.getElementById('particles');
     for (let i = 0; i < 28; i++) {
       const p = document.createElement('div');
@@ -679,7 +589,6 @@
       particlesEl.appendChild(p);
     }
 
-    // Read guest name from URL parameter
     const params = new URLSearchParams(window.location.search);
     const guestParam = params.get('guest');
     if (guestParam && guestParam.trim() !== '') {
@@ -705,7 +614,6 @@
     }
 
     function downloadCalendar() {
-      // Thursday, 24 Dey 1405 = January 14, 2027
       const ics = [
         'BEGIN:VCALENDAR',
         'VERSION:2.0',
@@ -729,25 +637,6 @@
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-    }
-
-    function toggleGen() {
-      document.getElementById('genBox').classList.toggle('show');
-    }
-
-    function generateLink() {
-      const name = document.getElementById('guestInput').value.trim();
-      if (!name) return;
-      const base = window.location.origin + window.location.pathname;
-      const link = base + '?guest=' + encodeURIComponent(name);
-      const res = document.getElementById('genResult');
-      const msg = document.getElementById('copyMsg');
-      res.textContent = link;
-      res.style.display = 'block';
-      navigator.clipboard?.writeText(link).then(() => {
-        msg.style.display = 'block';
-        setTimeout(() => msg.style.display = 'none', 2500);
-      }).catch(() => {});
     }
   </script>
 </body>
