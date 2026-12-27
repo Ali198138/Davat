@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>پنل اختصاصی ساخت لینک دعوت | عهد مهر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #071915;
+      --bg-emerald: #0d2b24;
+      --gold-light: #f3e2b3;
+      --gold-main: #d4af37;
+      --gold-dark: #a6821d;
+      --cream: #fcfaf2;
+      --text-main: #1f2b26;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at center, var(--bg-emerald) 0%, var(--bg-dark) 100%);
+      font-family: 'Vazirmatn', sans-serif;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 14px;
+    }
+    .panel {
+      width: 100%;
+      max-width: 480px;
+      background: linear-gradient(180deg, #fffdf7 0%, #f6efe0 100%);
+      border: 2px solid var(--gold-main);
+      border-radius: 16px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    }
+    h1 {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      color: #8c6a12;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: #526158;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #16443a;
+      margin: 12px 0 6px;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbb376;
+      border-radius: 10px;
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 0.9rem;
+      background: #fff;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus { border-color: #16443a; }
+    input.ltr { direction: ltr; text-align: left; }
+    .btn {
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px 16px;
+      border: 1px solid var(--gold-main);
+      border-radius: 10px;
+      background: linear-gradient(135deg, #16443a, #0b2620);
+      color: var(--gold-light);
+      font-family: 'Vazirmatn', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-outline {
+      background: transparent;
+      color: #16443a;
+      margin-top: 8px;
+    }
+    .btn-outline:hover { background: rgba(212, 175, 55, 0.14); }
+    .hidden { display: none; }
+    .error {
+      color: #b91c1c;
+      font-size: 0.82rem;
+      margin-top: 8px;
+      text-align: center;
+      display: none;
+    }
+    .result-box {
+      margin-top: 18px;
+      padding: 14px;
+      background: rgba(13, 43, 36, 0.05);
+      border: 1px dashed var(--gold-dark);
+      border-radius: 12px;
+      display: none;
+    }
+    .url-preview {
+      direction: ltr;
+      text-align: left;
+      word-break: break-all;
+      font-size: 0.78rem;
+      background: #fff;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #e2d5b2;
+      margin-top: 6px;
+    }
+    .msg-ok {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #166534;
+      margin-top: 8px;
+      display: none;
+    }
+    .hint {
+      font-size: 0.76rem;
+      color: #6b7280;
+      margin-top: 16px;
+      line-height: 1.7;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <h1>پنل ساخت لینک دعوت</h1>
+    <div class="subtitle">عهد مهر، در ماه یار — مخصوص میزبان و افراد مجاز</div>
+
+    <!-- Login View -->
+    <div id="loginView">
+      <label for="passInput">رمز عبور پنل:</label>
+      <input type="password" id="passInput" placeholder="رمز عبور را وارد کنید" />
+      <button class="btn" onclick="checkLogin()">ورود به پنل</button>
+      <div class="error" id="loginErr">رمز عبور اشتباه است!</div>
+    </div>
+
+    <!-- Generator View -->
+    <div id="genView" class="hidden">
+      <label for="baseUrl">آدرس اصلی کارت دعوت (گیت‌هاب پیجز):</label>
+      <input type="url" id="baseUrl" class="ltr" placeholder="https://username.github.io/invitation/" />
+
+      <label for="guestName">نام مهمان یا خانواده:</label>
+      <input type="text" id="guestName" placeholder="مثلاً: خانواده محترم رضایی" />
+
+      <button class="btn" onclick="buildLink()">ساخت لینک اختصاصی</button>
+
+      <div class="result-box" id="resultBox">
+        <label style="margin-top:0;">لینک اختصاصی مهمان:</label>
+        <div class="url-preview" id="urlPreview"></div>
+        <button class="btn btn-outline" onclick="copyText('url')">کپی فقط لینک</button>
+
+        <label>متن آماده ارسال (واتس‌اپ / پیامک / تلگرام):</label>
+        <textarea id="msgPreview" rows="4" readonly></textarea>
+        <button class="btn" onclick="copyText('msg')">کپی متن کامل با لینک</button>
+        <div class="msg-ok" id="copyOk">با موفقیت کپی شد ✅</div>
+      </div>
+
+      <div class="hint">
+        نکته امنیتی: این فایل را روی گیت‌هاب آپلود نکنید؛ آن را فقط روی گوشی یا سیستم خودتان و افراد مجاز نگه دارید.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // برای تغییر رمز عبور پنل، عبارت داخل گیومه را ویرایش کنید:
+    const ADMIN_PASSWORD = "1405";
+
+    const savedUrl = localStorage.getItem('inviteBaseUrl');
+    if (savedUrl) document.getElementById('baseUrl').value = savedUrl;
+
+    document.getElementById('passInput').addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') checkLogin();
+    });
+
+    function checkLogin() {
+      const val = document.getElementById('passInput').value.trim();
+      const err = document.getElementById('loginErr');
+      if (val === ADMIN_PASSWORD) {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('genView').classList.remove('hidden');
+        err.style.display = 'none';
+      } else {
+        err.style.display = 'block';
+      }
+    }
+
+    function buildLink() {
+      let base = document.getElementById('baseUrl').value.trim();
+      const name = document.getElementById('guestName').value.trim();
+      if (!base || !name) {
+        alert('لطفاً هم آدرس اصلی سایت و هم نام مهمان را وارد کنید.');
+        return;
+      }
+      localStorage.setItem('inviteBaseUrl', base);
+      base = base.split('?')[0];
+      const finalLink = base + '?guest=' + encodeURIComponent(name);
+
+      document.getElementById('urlPreview').textContent = finalLink;
+      document.getElementById('msgPreview').value =
+        name + ' عزیز،\n' +
+        'با احترام و مهر، دعوت‌نامه مراسم نامزدی فرزندانمان (علیرضا و منا) تقدیم حضورتان می‌گردد:\n' +
+        finalLink + '\n\n' +
+        'ارادتمند؛ خانواده کرمی و نعمت‌الهی';
+
+      document.getElementById('resultBox').style.display = 'block';
+    }
+
+    function copyText(type) {
+      const text = type === 'url'
+        ? document.getElementById('urlPreview').textContent
+        : document.getElementById('msgPreview').value;
+      const ok = document.getElementById('copyOk');
+      navigator.clipboard?.writeText(text).then(() => {
+        ok.style.display = 'block';
+        setTimeout(() => ok.style.display = 'none', 2500);
+      }).catch(() => {});
+    }
+  </script>
+</body>
+</html>
